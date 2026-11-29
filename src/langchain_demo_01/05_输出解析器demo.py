@@ -22,12 +22,15 @@ class Movie(BaseModel):
     title: str = Field(description="电影标题")
     year: int = Field(description="电影年份")
 
-#创建解析器和提示模板
-parser=JsonOutputParser(pydantic_object=Movie)
 
-prompt = ChatPromptTemplate.from_template(" 回答用户问题。 问题：{question} 你必须始终输出一个包含title(电影标题)和year(上映年份)的 JSON 对象。 ")
+# 创建解析器和提示模板
+parser = JsonOutputParser(pydantic_object=Movie)
 
-chain=prompt | deepseek_reasoner_llm | parser
+prompt = ChatPromptTemplate.from_template(
+    " 回答用户问题。 问题：{question} 你必须始终输出一个包含title(电影标题)和year(上映年份)的 JSON 对象。 ")
+
+# 创建链
+chain = prompt | deepseek_reasoner_llm | parser
 
 # 调用(返回字典)
 response = chain.invoke({"question": "《肖申克的救赎》是哪一年上映的？"})
@@ -35,4 +38,15 @@ print(response)
 
 print(type(response))
 
+print('*'*10)
 
+
+# 管道运算符 (创建链的拆开写法)
+response = parser.invoke(
+              deepseek_reasoner_llm.invoke(
+                  prompt.invoke({"question": "《泰坦尼克号》是哪一年上映的？"})
+              )
+           )
+print(response)
+
+print(type(response))
