@@ -26,7 +26,16 @@ deepseek_llm = ChatDeepSeek(
     api_base=DEEPSEEK_BASE_URL,
     # model="deepseek-chat",
     model="deepseek-flash",
-    # model="deepseek-v4-pro",
+    temperature=0.7,
+    # rate_limiter=5
+    # model="deepseek-flash",
+    # model_kwargs={"thinking": {"type": "disabled"}},  # 关闭思维链模式
+)
+
+deepseek_pro_llm = ChatDeepSeek(
+    api_key=DEEPSEEK_API_KEY,
+    api_base=DEEPSEEK_BASE_URL,
+    model="deepseek-v4-pro",
     temperature=0.7,
     # rate_limiter=5
     # model="deepseek-flash",

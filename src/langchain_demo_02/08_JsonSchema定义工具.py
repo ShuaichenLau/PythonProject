@@ -33,8 +33,8 @@ book_query_schema = {
 }
 
 
-@tool
-def query_books(title_keyword: str, author: str, category: str) -> str:
+@tool(args_schema=book_query_schema)
+def query_books(title_keyword: str=None, author: str=None, category: str=None) -> str:
     """
     根据多种条件查询企业图书库中的图书信息.
     此工具用于从企业图书管理系统中检索图书.
@@ -98,3 +98,5 @@ print(f"本次对话消耗 token")
 print(f"  输入（prompt）：{total_in}")
 print(f"  输出（completion）：{total_out}")
 print(f"  合计：{total_all}")
+
+
