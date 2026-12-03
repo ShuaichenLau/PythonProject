@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from langchain_demo.my_llm import deepseek_llm
 
 
+# 自定义输出错误处理函数
 def custom_error_handler(error: Exception) -> str:
     """把校验错误翻译成模型能直接执行的修正指令"""
     name = type(error).__name__

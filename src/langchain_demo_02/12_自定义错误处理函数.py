@@ -7,6 +7,7 @@ from langchain.agents.structured_output import StructuredOutputValidationError, 
 from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, Field
 
+from demo.out_resp import analyze_state
 from langchain_demo.my_llm import deepseek_llm
 
 
@@ -54,7 +55,9 @@ resp = agent.invoke({
 })
 
 print(resp)
-
+print("~~~~~~"*10)
+analyze_state(resp)
+print("~~~~~~"*10)
 for msg in resp["messages"]:
     msg.pretty_print()
     reasoning = (msg.additional_kwargs or {}).get("reasoning_content")
