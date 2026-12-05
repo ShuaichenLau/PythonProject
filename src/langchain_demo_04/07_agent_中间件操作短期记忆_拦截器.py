@@ -88,3 +88,6 @@ print("++"*30)
 
 # 打印agent状态
 print(agent.get_state(config))
+
+print("++"*30)
+print(agent.get_graph().draw_mermaid())
